@@ -93,7 +93,8 @@ def plot_curves(labels: List[int], scores_list: List[tuple], output_path: Path):
         if y.sum() == 0 or y.sum() == len(y):
             return
 
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))
+        fig1, ax1 = plt.subplots(figsize=(7, 6))
+        fig2, ax2 = plt.subplots(figsize=(7, 6))
 
         for name, sc in scores_list:
             s = np.array(sc, dtype=float)
@@ -115,15 +116,16 @@ def plot_curves(labels: List[int], scores_list: List[tuple], output_path: Path):
         ax1.set_ylabel("TPR")
         ax1.set_title("ROC Curves")
         ax1.legend(fontsize=7, loc="lower right")
+        fig1.tight_layout()
+        fig1.savefig(output_path / "roc_curves.png", dpi=100)
+        plt.close(fig1)
 
         ax2.set_xlabel("Recall")
         ax2.set_ylabel("Precision")
         ax2.set_title("Precision-Recall Curves")
         ax2.legend(fontsize=7, loc="upper right")
-
-        plt.tight_layout()
-        plt.savefig(output_path / "roc_curves.png", dpi=100)
-        plt.savefig(output_path / "pr_curves.png", dpi=100)
-        plt.close(fig)
+        fig2.tight_layout()
+        fig2.savefig(output_path / "pr_curves.png", dpi=100)
+        plt.close(fig2)
     except Exception as e:
         print(f"Warning: could not generate plots: {e}")

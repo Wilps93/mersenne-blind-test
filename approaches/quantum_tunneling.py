@@ -33,7 +33,6 @@ def score(p: int) -> float:
 
     s = _mpz(4)
     Mp_int = int(Mp)
-    half = Mp_int >> 1  # noqa: F841
 
     closeness_sum = 0.0
     for _ in range(steps):
