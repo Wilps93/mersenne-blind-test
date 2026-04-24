@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest black
+
+      - name: Lint with black
+        run: black --check .
+
+      - name: Run smoke tests
+        run: pytest tests/test_smoke.py -v --timeout=120
+
+      - name: Quick run p_max=500
+        run: python -m blind_test.runner --p_max 500 --output /tmp/results_ci --n_jobs 2
