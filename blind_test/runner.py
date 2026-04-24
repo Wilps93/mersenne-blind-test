@@ -64,8 +64,16 @@ def _score_worker(args: Tuple[str, int]) -> Tuple[str, int, float, float]:
     return approach_name, p, s, elapsed
 
 
-def run_blind_test(p_max: int = 25000, output_dir: str = "results/", n_jobs: int = 4):
-    """Run the full blind test and save results."""
+def run_blind_test(
+    p_max: int = 25000, output_dir: str = "results/", n_jobs: int = 4
+) -> tuple:
+    """Run the full blind test and save results.
+
+    Returns:
+        Tuple of (scores, labels, primes) where scores is a dict mapping
+        approach name to {p: score}, labels is a list of 0/1 ground-truth
+        values, and primes is the list of tested prime exponents.
+    """
     output_path = Path(output_dir)
     output_path.mkdir(parents=True, exist_ok=True)
 
